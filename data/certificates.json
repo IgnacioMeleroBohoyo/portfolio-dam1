@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dam-valle-inclan",
+    "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
+    "institution": "IES Valle Inclán",
+    "date": "2026-06",
+    "type": "titulo",
+    "hours": 2000,
+    "description": "Grado superior oficial (2 años). Programación, bases de datos, desarrollo web, móvil, servicios web, sistemas y proyecto final.",
+    "image": null
+  },
+  {
+    "id": "bachillerato-complutense",
+    "title": "Bachillerato",
+    "institution": "IES Complutense",
+    "date": "2024-06",
+    "type": "titulo",
+    "hours": null,
+    "description": "Titulación de bachillerato (2 años) que da acceso a la formación superior.",
+    "image": null
+  },
+  {
+    "id": "eso-machado",
+    "title": "Educación Secundaria Obligatoria (ESO)",
+    "institution": "IES Antonio Machado",
+    "date": "2022-06",
+    "type": "titulo",
+    "hours": null,
+    "description": "Graduación en Educación Secundaria Obligatoria (4 años).",
+    "image": null
+  }
+]

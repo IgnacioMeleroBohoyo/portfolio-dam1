@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ignacio Melero Bohoyo — Desarrollador de Aplicaciones Multiplataforma (DAM). Portfolio interactivo con competencias, demos, minijuegos y certificaciones.">
+  <meta name="author" content="Ignacio Melero Bohoyo">
+  <meta property="og:title" content="Ignacio Melero Bohoyo | Desarrollador DAM">
+  <meta property="og:description" content="Portfolio interactivo profesional — IES Valle Inclán">
+  <title>Ignacio Melero Bohoyo | Desarrollador DAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Navegación -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <span class="logo-avatar" id="navAvatar">IM</span>
+        <span class="logo-text">Ignacio<span>.dev</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#competencias">Competencias</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#minijuegos">Minijuegos</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#certificaciones">Certificaciones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" id="adminNavBtn" class="admin-nav-btn">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="inicio">
+    <div class="hero-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-profile">
+        <div class="hero-avatar" id="heroAvatar">IM</div>
+        <p class="hero-badge" id="heroBadge">Grado Superior DAM · IES Valle Inclán</p>
+      </div>
+      <h1>Hola, soy<br><span class="gradient-text" id="heroName">Ignacio Melero Bohoyo</span></h1>
+      <p class="hero-subtitle" id="heroSubtitle">Desarrollador de Aplicaciones Multiplataforma</p>
+      <p class="hero-desc">
+        Portfolio interactivo con mis competencias del ciclo DAM en el IES Valle Inclán,
+        demos en vivo y minijuegos. Explora lo que sé hacer — no solo lo que pongo en el CV.
+      </p>
+      <div class="hero-actions">
+        <a href="#competencias" class="btn btn-primary"><span>Ver competencias</span></a>
+        <a href="#certificaciones" class="btn btn-glass">Mis certificaciones</a>
+        <a href="#minijuegos" class="btn btn-outline">Probar minijuegos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Módulos DAM</span></div>
+        <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Lenguajes</span></div>
+        <div class="stat"><span class="stat-num" data-target="5">0</span><span class="stat-label">Minijuegos</span></div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Demos en vivo</span></div>
+      </div>
+    </div>
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">portfolio.sh</span>
+      </div>
+      <pre class="terminal-body" id="terminalBody"></pre>
+    </div>
+  </header>
+
+  <!-- Competencias DAM -->
+  <section class="section" id="competencias">
+    <div class="container">
+      <h2 class="section-title">Competencias <span class="gradient-text">DAM</span></h2>
+      <p class="section-desc">Habilidades adquiridas en el IES Valle Inclán — programación, web, móvil, bases de datos y más.</p>
+
+      <div class="filter-bar" id="skillFilter">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="programacion">Programación</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="movil">Móvil</button>
+        <button class="filter-btn" data-filter="datos">Datos</button>
+        <button class="filter-btn" data-filter="devops">DevOps</button>
+        <button class="filter-btn" data-filter="soft">Soft Skills</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Demos interactivas -->
+  <section class="section section-alt" id="demos">
+    <div class="container">
+      <h2 class="section-title">Demos <span class="gradient-text">en vivo</span></h2>
+      <p class="section-desc">Ejemplos prácticos que demuestran competencias reales del grado superior.</p>
+
+      <div class="demos-grid">
+        <!-- Demo 1: Validador JSON -->
+        <article class="demo-card">
+          <h3>📋 Validador JSON</h3>
+          <p>Parseo y validación de estructuras JSON — competencia de servicios web y APIs.</p>
+          <textarea id="jsonInput" class="demo-textarea" placeholder='{"nombre": "DAM", "modulos": 12}'></textarea>
+          <button class="btn btn-sm btn-primary" id="validateJson">Validar JSON</button>
+          <div class="demo-result" id="jsonResult"></div>
+        </article>
+
+        <!-- Demo 2: Generador de contraseñas -->
+        <article class="demo-card">
+          <h3>🔐 Generador de contraseñas seguras</h3>
+          <p>Seguridad informática: entropía, longitud y complejidad.</p>
+          <div class="demo-controls">
+            <label>Longitud: <input type="range" id="pwdLength" min="8" max="32" value="16"><span id="pwdLengthVal">16</span></label>
+            <label><input type="checkbox" id="pwdUpper" checked> Mayúsculas</label>
+            <label><input type="checkbox" id="pwdLower" checked> Minúsculas</label>
+            <label><input type="checkbox" id="pwdNumbers" checked> Números</label>
+            <label><input type="checkbox" id="pwdSymbols" checked> Símbolos</label>
+          </div>
+          <div class="password-output" id="pwdOutput">—</div>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <p class="strength-label" id="strengthLabel">Fuerza: —</p>
+          <button class="btn btn-sm btn-primary" id="generatePwd">Generar</button>
+        </article>
+
+        <!-- Demo 3: Conversor XML/HTML -->
+        <article class="demo-card">
+          <h3>🏷️ Escapador HTML/XML</h3>
+          <p>Lenguajes de marcas: sanitización y entidades HTML.</p>
+          <input type="text" id="htmlInput" class="demo-input" placeholder="Texto con <tags> & símbolos">
+          <button class="btn btn-sm btn-primary" id="escapeHtml">Escapar</button>
+          <pre class="demo-output" id="htmlOutput"></pre>
+        </article>
+
+        <!-- Demo 4: Calculadora de complejidad Big-O -->
+        <article class="demo-card">
+          <h3>⚡ Simulador de algoritmos</h3>
+          <p>Estructuras de datos: compara O(n) vs O(n²) con datos reales.</p>
+          <label>Elementos: <input type="range" id="algoSize" min="100" max="10000" step="100" value="1000"><span id="algoSizeVal">1000</span></label>
+          <button class="btn btn-sm btn-primary" id="runAlgo">Ejecutar comparación</button>
+          <div class="algo-results" id="algoResults"></div>
+        </article>
+
+        <!-- Demo 5: Fetch API simulada -->
+        <article class="demo-card">
+          <h3>🌐 Cliente REST simulado</h3>
+          <p>Servicios web: peticiones GET simulando una API REST.</p>
+          <select id="apiEndpoint" class="demo-select">
+            <option value="users">GET /api/users</option>
+            <option value="products">GET /api/products</option>
+            <option value="orders">GET /api/orders</option>
+          </select>
+          <button class="btn btn-sm btn-primary" id="fetchApi">Enviar petición</button>
+          <pre class="demo-output" id="apiOutput">Pulsa "Enviar petición"...</pre>
+        </article>
+
+        <!-- Demo 6: Paleta de colores UX -->
+        <article class="demo-card">
+          <h3>🎨 Generador de paleta UX/UI</h3>
+          <p>Diseño de interfaces: armonía cromática accesible.</p>
+          <input type="color" id="baseColor" value="#6366f1">
+          <button class="btn btn-sm btn-primary" id="genPalette">Generar paleta</button>
+          <div class="palette-display" id="paletteDisplay"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minijuegos -->
+  <section class="section" id="minijuegos">
+    <div class="container">
+      <h2 class="section-title">Minijuegos <span class="gradient-text">interactivos</span></h2>
+      <p class="section-desc">Demuestra lógica, memoria y conocimiento técnico de forma divertida.</p>
+
+      <div class="games-tabs">
+        <button class="game-tab active" data-game="memory">🃏 Memoria</button>
+        <button class="game-tab" data-game="quiz">❓ Quiz DAM</button>
+        <button class="game-tab" data-game="typing">⌨️ Typing Code</button>
+        <button class="game-tab" data-game="debug">🐛 Caza el bug</button>
+        <button class="game-tab" data-game="match">🔗 Empareja tech</button>
+      </div>
+
+      <div class="game-panel active" id="game-memory">
+        <div class="game-header">
+          <span>Movimientos: <strong id="memMoves">0</strong></span>
+          <span>Tiempo: <strong id="memTime">0</strong>s</span>
+          <button class="btn btn-sm btn-outline" id="memReset">Reiniciar</button>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+
+      <div class="game-panel" id="game-quiz">
+        <div class="quiz-progress">Pregunta <span id="quizCurrent">1</span> / <span id="quizTotal">10</span> · Puntos: <strong id="quizScore">0</strong></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+
+      <div class="game-panel" id="game-typing">
+        <p class="typing-snippet" id="typingSnippet"></p>
+        <textarea id="typingInput" class="typing-area" placeholder="Escribe el código aquí..."></textarea>
+        <div class="typing-stats">
+          <span>WPM: <strong id="typingWpm">0</strong></span>
+          <span>Precisión: <strong id="typingAcc">100</strong>%</span>
+          <span>Tiempo: <strong id="typingTime">0</strong>s</span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="typingNew">Nuevo snippet</button>
+      </div>
+
+      <div class="game-panel" id="game-debug">
+        <p>Encuentra el error en el código. Haz clic en la línea incorrecta.</p>
+        <pre class="debug-code" id="debugCode"></pre>
+        <div class="debug-feedback" id="debugFeedback"></div>
+        <button class="btn btn-sm btn-outline" id="debugNext">Siguiente bug</button>
+      </div>
+
+      <div class="game-panel" id="game-match">
+        <p>Empareja cada tecnología con su categoría. Arrastra o haz clic.</p>
+        <div class="match-container">
+          <div class="match-column" id="matchTech"></div>
+          <div class="match-column" id="matchCategory"></div>
+        </div>
+        <div class="match-score">Aciertos: <strong id="matchScore">0</strong> / <span id="matchTotal">8</span></div>
+        <button class="btn btn-sm btn-outline" id="matchReset">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="section section-alt" id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos <span class="gradient-text">destacados</span></h2>
+      <p class="section-desc">Proyectos reales del ciclo DAM y repositorios en GitHub.</p>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Trayectoria académica -->
+  <section class="section" id="trayectoria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mi recorrido</span>
+        <h2 class="section-title">Trayectoria <span class="gradient-text">académica</span></h2>
+        <p class="section-desc">Desde la ESO hasta el grado superior DAM — formación continua en centros de Madrid.</p>
+      </div>
+      <div class="timeline" id="educationTimeline"></div>
+    </div>
+  </section>
+
+  <!-- Certificaciones -->
+  <section class="section section-alt section-glow" id="certificaciones">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Credenciales</span>
+        <h2 class="section-title">Certificaciones & <span class="gradient-text">Títulos</span></h2>
+        <p class="section-desc">Mis titulaciones oficiales y certificaciones profesionales.</p>
+      </div>
+
+      <div class="certs-stats" id="certsStats">
+        <div class="cert-stat-card"><span class="cert-stat-num" id="statTotal">0</span><span class="cert-stat-label">Total</span></div>
+        <div class="cert-stat-card"><span class="cert-stat-num" id="statTitulos">0</span><span class="cert-stat-label">Títulos</span></div>
+        <div class="cert-stat-card"><span class="cert-stat-num" id="statCursos">0</span><span class="cert-stat-label">Cursos</span></div>
+        <div class="cert-stat-card"><span class="cert-stat-num" id="statCerts">0</span><span class="cert-stat-label">Certificaciones</span></div>
+      </div>
+
+      <div class="cert-upload-panel admin-only hidden">
+        <div class="cert-upload-header">
+          <div>
+            <h3>Subir nueva certificación</h3>
+            <p>Arrastra tu diploma o certificado, o rellena el formulario manualmente.</p>
+          </div>
+          <span class="upload-badge">+ Añadir</span>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="certFile" accept="image/*,.pdf" hidden>
+          <div class="drop-zone-content" id="dropZoneContent">
+            <div class="drop-icon">📄</div>
+            <p class="drop-title">Arrastra tu certificado aquí</p>
+            <p class="drop-sub">PNG, JPG o PDF · Máx. recomendado 5 MB</p>
+            <button type="button" class="btn btn-sm btn-glass" id="browseCert">Seleccionar archivo</button>
+          </div>
+          <div class="drop-preview hidden" id="dropPreview">
+            <img id="previewImage" src="" alt="Vista previa">
+            <div class="preview-info">
+              <span id="previewName"></span>
+              <button type="button" class="btn btn-sm btn-outline" id="clearPreview">Cambiar archivo</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="certForm" class="cert-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certTitle">Título / Certificación *</label>
+              <input type="text" id="certTitle" required placeholder="Ej: AWS Cloud Practitioner, Curso de Git...">
+            </div>
+            <div class="form-group">
+              <label for="certInstitution">Institución emisora *</label>
+              <input type="text" id="certInstitution" required placeholder="Ej: Amazon, Coursera, IES Valle Inclán...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certDate">Fecha de obtención</label>
+              <input type="month" id="certDate">
+            </div>
+            <div class="form-group">
+              <label for="certType">Tipo</label>
+              <select id="certType">
+                <option value="titulo">Título oficial</option>
+                <option value="certificacion">Certificación</option>
+                <option value="curso">Curso online</option>
+                <option value="bootcamp">Bootcamp</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="certHours">Horas (opcional)</label>
+              <input type="number" id="certHours" min="1" placeholder="40">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="certDescription">Descripción / competencias adquiridas</label>
+            <textarea id="certDescription" rows="2" placeholder="Qué aprendiste con esta certificación..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><span>Guardar certificación</span></button>
+            <button type="button" class="btn btn-outline" id="exportCerts">Exportar JSON</button>
+            <label class="btn btn-outline import-btn">
+              Importar JSON
+              <input type="file" id="importCerts" accept=".json" hidden>
+            </label>
+          </div>
+          <p class="form-hint">Para que las empresas vean tus certificados en GitHub Pages: exporta el JSON, súbelo a <code>data/certificates.json</code> y guarda las imágenes en <code>assets/certs/</code>.</p>
+        </form>
+      </div>
+
+      <div class="certs-filter">
+        <button class="filter-btn active" data-cert-filter="all">Todos</button>
+        <button class="filter-btn" data-cert-filter="titulo">Títulos oficiales</button>
+        <button class="filter-btn" data-cert-filter="certificacion">Certificaciones</button>
+        <button class="filter-btn" data-cert-filter="curso">Cursos</button>
+        <button class="filter-btn" data-cert-filter="bootcamp">Bootcamps</button>
+      </div>
+      <div class="certs-grid" id="certsGrid"></div>
+      <p class="certs-note" id="certsNote"></p>
+    </div>
+  </section>
+
+  <!-- Metodologías y soft skills -->
+  <section class="section section-alt" id="metodologias">
+    <div class="container">
+      <h2 class="section-title">Metodologías & <span class="gradient-text">Entorno profesional</span></h2>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>🔄 Scrum / Agile</h3>
+          <ul>
+            <li>Sprints de 2 semanas con daily standups</li>
+            <li>Backlog grooming y retrospectivas</li>
+            <li>Historias de usuario con criterios de aceptación</li>
+            <li>Herramientas: Jira, Trello, GitHub Projects</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>📐 Control de versiones</h3>
+          <ul>
+            <li>Git flow: feature branches, PRs y code review</li>
+            <li>Conventional Commits</li>
+            <li>GitHub Actions para CI básico</li>
+            <li>Resolución de conflictos de merge</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>🧪 Testing & calidad</h3>
+          <ul>
+            <li>Tests unitarios (JUnit, Jest)</li>
+            <li>Tests de integración y E2E básicos</li>
+            <li>TDD introductorio</li>
+            <li>Depuración con breakpoints y logs</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>♿ Accesibilidad & UX</h3>
+          <ul>
+            <li>WCAG 2.1 nivel AA básico</li>
+            <li>Diseño responsive mobile-first</li>
+            <li>Contraste de color y navegación por teclado</li>
+            <li>Wireframes y prototipos en Figma</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>¿Interesado en mi perfil? Contáctame o explora mi código.</p>
+          <ul class="contact-links">
+            <li>📧 <a href="mailto:tu.email@ejemplo.com" id="contactEmail">tu.email@ejemplo.com</a></li>
+            <li>💼 <a href="https://linkedin.com/in/tu-perfil" target="_blank" rel="noopener" id="contactLinkedin">LinkedIn</a></li>
+            <li>🐙 <a href="https://github.com/tu-usuario" target="_blank" rel="noopener" id="contactGithub">GitHub</a></li>
+            <li>📍 <span id="contactLocation">Madrid, España</span></li>
+            <li>🎓 IES Valle Inclán · DAM</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <h3>Envíame un mensaje</h3>
+          <div class="form-group">
+            <input type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Tu email" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="4" placeholder="Mensaje..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar (simulado)</button>
+          <p class="form-note">Conecta un servicio como Formspree o EmailJS para recibir mensajes reales.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Portfolio de <strong id="footerName">Ignacio Melero Bohoyo</strong> · HTML, CSS & JavaScript</p>
+      <p class="footer-sub">Desarrollador de Aplicaciones Multiplataforma · IES Valle Inclán · <span id="footerYear"></span></p>
+    </div>
+  </footer>
+
+  <!-- Barra admin (visible solo logueado) -->
+  <div class="admin-bar" id="adminBar">
+    <span>🔐 Modo administrador activo</span>
+    <button class="btn btn-sm btn-glass" id="adminPanelOpen">Gestionar contenido</button>
+    <button class="btn btn-sm btn-outline" id="adminLogout">Cerrar sesión</button>
+  </div>
+
+  <!-- Modal login admin -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-content admin-login-card">
+      <button class="modal-close" id="loginModalClose">&times;</button>
+      <div class="admin-login-icon">🔐</div>
+      <h3>Acceso administrador</h3>
+      <p class="admin-login-desc">Solo Ignacio puede editar proyectos y certificaciones.</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminPassword">Contraseña</label>
+          <input type="password" id="adminPassword" required placeholder="Introduce tu contraseña" autocomplete="current-password">
+        </div>
+        <p class="login-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%"><span>Entrar</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panel admin completo -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-panel-inner">
+      <div class="admin-panel-header">
+        <h2>Panel de administración</h2>
+        <button class="modal-close" id="adminPanelClose">&times;</button>
+      </div>
+      <p class="admin-panel-note">Los cambios se guardan en tu navegador. Exporta los JSON y súbelos a GitHub para que las empresas vean el contenido actualizado.</p>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="projects">📁 Proyectos</button>
+        <button class="admin-tab" data-tab="certs">🏆 Certificaciones</button>
+      </div>
+
+      <div class="admin-tab-panel active" id="admin-tab-projects">
+        <form id="projectForm" class="admin-form">
+          <h4>Añadir proyecto</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projTitle">Nombre del proyecto *</label>
+              <input type="text" id="projTitle" required placeholder="Ej: App de inventario">
+            </div>
+            <div class="form-group">
+              <label for="projModule">Módulo / categoría</label>
+              <input type="text" id="projModule" placeholder="Ej: Desarrollo Web, TFG...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="projDescription">Descripción *</label>
+            <textarea id="projDescription" required rows="2" placeholder="Qué hace el proyecto, tecnologías usadas..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projTech">Tecnologías (separadas por coma)</label>
+              <input type="text" id="projTech" placeholder="Java, MySQL, React...">
+            </div>
+            <div class="form-group">
+              <label for="projGithub">URL GitHub</label>
+              <input type="url" id="projGithub" placeholder="https://github.com/IgnacioMeleroBohoyo/...">
+            </div>
+            <div class="form-group">
+              <label for="projDemo">URL Demo (opcional)</label>
+              <input type="url" id="projDemo" placeholder="https://...">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><span>Guardar proyecto</span></button>
+        </form>
+        <div class="admin-list-section">
+          <div class="admin-list-header">
+            <h4>Proyectos actuales</h4>
+            <button class="btn btn-sm btn-outline" id="exportProjects">Exportar projects.json</button>
+          </div>
+          <div id="adminProjectsList"></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-panel" id="admin-tab-certs">
+        <p class="admin-tab-hint">Usa el formulario de la sección Certificaciones (ahora visible) para subir títulos y diplomas.</p>
+        <button class="btn btn-primary btn-sm" id="exportAllData"><span>Exportar todo (proyectos + certs)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="adminToast"></div>
+
+  <!-- Modal certificado -->
+  <div class="modal" id="certModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <img id="modalImage" src="" alt="Certificado">
+      <div id="modalInfo"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/certificates.js"></script>
+</body>
+</html>

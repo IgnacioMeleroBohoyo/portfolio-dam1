@@ -1,0 +1,56 @@
+[
+  {
+    "id": "escrich-web-m",
+    "title": "ESCRICH-WEB-M",
+    "description": "Proyecto de diseño web desarrollado con HTML y CSS.",
+    "tech": ["HTML", "CSS"],
+    "module": "Desarrollo Web",
+    "github": "https://github.com/IgnacioMeleroBohoyo/ESCRICH-WEB-M",
+    "demo": null
+  },
+  {
+    "id": "escrich-web3",
+    "title": "ESCRICH-WEB3",
+    "description": "Sitio web con enfoque en diseño y maquetación responsive.",
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "module": "Desarrollo Web",
+    "github": "https://github.com/IgnacioMeleroBohoyo/ESCRICH-WEB3",
+    "demo": null
+  },
+  {
+    "id": "escrich",
+    "title": "Escrich",
+    "description": "Proyecto web con estructura semántica y estilos personalizados.",
+    "tech": ["HTML", "CSS"],
+    "module": "Desarrollo Web",
+    "github": "https://github.com/IgnacioMeleroBohoyo/Escrich",
+    "demo": null
+  },
+  {
+    "id": "chambita",
+    "title": "Chambita — TFG",
+    "description": "Trabajo de Fin de Grado. Proyecto principal del ciclo formativo.",
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "module": "Proyecto Final",
+    "github": "https://github.com/IgnacioMeleroBohoyo/Chambita",
+    "demo": null
+  },
+  {
+    "id": "chambita1",
+    "title": "Chambita1",
+    "description": "Desarrollo complementario del proyecto TFG Chambita.",
+    "tech": ["HTML", "CSS"],
+    "module": "Proyecto Final",
+    "github": "https://github.com/IgnacioMeleroBohoyo/Chambita1",
+    "demo": null
+  },
+  {
+    "id": "chamba1",
+    "title": "Chamba1",
+    "description": "Proyecto de desarrollo web del ciclo DAM.",
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "module": "Desarrollo Web",
+    "github": "https://github.com/IgnacioMeleroBohoyo/Chamba1",
+    "demo": null
+  }
+]
